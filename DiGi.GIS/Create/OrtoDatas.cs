@@ -21,7 +21,7 @@ namespace DiGi.GIS
         /// <param name="reduce">A value indicating whether to reduce the result set.</param>
         /// <param name="squared">A value indicating whether the requested area should be forced into a square shape.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas if successful; otherwise, null.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(this Building2D? building2D, Range<int>? years, double offset = 5, double width = 320, bool reduce = true, bool squared = false, IEnumerable<OrtoSheet?>? ortoSheets = null)
         {
             if (building2D == null || years == null)
@@ -66,7 +66,7 @@ namespace DiGi.GIS
         /// <param name="squared">A value indicating whether the requested area should be forced into a square shape.</param>
         /// <param name="initialRequestCount">The initial number of requests to perform when querying data.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas if successful; otherwise, null.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(
             this HttpClient httpClient,
             Building2D? building2D,
@@ -117,7 +117,7 @@ namespace DiGi.GIS
         /// <param name="reduce">A value indicating whether to reduce the result set.</param>
         /// <param name="squared">A value indicating whether the requested area should be forced into a square shape.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas if successful; otherwise, null.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(this OrtoRange? ortoRange, Range<int>? years, double scale, bool reduce = true, bool squared = false, IEnumerable<OrtoSheet?>? ortoSheets = null)
         {
             if (double.IsNaN(scale))
@@ -150,7 +150,7 @@ namespace DiGi.GIS
         /// <param name="scale">The scale factor used for the image request.</param>
         /// <param name="reduce">A value indicating whether to reduce the result set.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas if successful; otherwise, null.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(this BoundingBox2D? boundingBox2D, string? reference, Range<int>? years, double scale, bool reduce = true, IEnumerable<OrtoSheet?>? ortoSheets = null)
         {
             if (boundingBox2D is null)
@@ -169,7 +169,12 @@ namespace DiGi.GIS
             if (yearsList.Count != 0)
             {
                 Dictionary<int, byte[]>? dictionary = await Query.BytesDictionary(boundingBox2D, yearsList, scale);
-                if (dictionary != null && dictionary.Count != 0)
+                if (dictionary is null)
+                {
+                    return null;
+                }
+
+                if (dictionary.Count != 0)
                 {
                     Dictionary<int, int> lastYears = Query.ContentRunEndYears(dictionary)!;
                     foreach (KeyValuePair<int, byte[]> keyValuePair in dictionary)
@@ -203,7 +208,7 @@ namespace DiGi.GIS
         /// <param name="reduce">A value indicating whether to reduce the result set.</param>
         /// <param name="initialRequestCount">The initial number of requests to perform when querying data.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas if successful; otherwise, null.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(
             this HttpClient httpClient,
             BoundingBox2D? boundingBox2D,
@@ -230,7 +235,12 @@ namespace DiGi.GIS
             if (yearsList.Count != 0)
             {
                 Dictionary<int, byte[]>? dictionary = await Query.BytesDictionary(httpClient, boundingBox2D, yearsList, scale, initialRequestCount);
-                if (dictionary != null && dictionary.Count != 0)
+                if (dictionary is null)
+                {
+                    return null;
+                }
+
+                if (dictionary.Count != 0)
                 {
                     Dictionary<int, int> lastYears = Query.ContentRunEndYears(dictionary)!;
                     foreach (KeyValuePair<int, byte[]> keyValuePair in dictionary)

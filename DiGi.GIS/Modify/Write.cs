@@ -88,7 +88,7 @@ namespace DiGi.GIS
             Dictionary<int, byte[]>? dictionary = await Query.BytesDictionary(building2D, dictionary_Path.Keys, squared: true);
             if (dictionary == null)
             {
-                return true;
+                return false;
             }
 
             foreach (KeyValuePair<int, byte[]> keyValuePair in dictionary)

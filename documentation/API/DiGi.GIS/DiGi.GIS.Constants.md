@@ -681,6 +681,58 @@ public const int Tolerance = 8;
 #### Field Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.GIS.Constants.OrtoFetch'></a>
+
+## OrtoFetch Class
+
+Provides the retry parameters of the orthophoto image download \([OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)')\)\.
+
+```csharp
+public static class OrtoFetch
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → OrtoFetch
+### Fields
+
+<a name='DiGi.GIS.Constants.OrtoFetch.RefetchCount'></a>
+
+## OrtoFetch\.RefetchCount Field
+
+The number of times an image is asked for again when the service answers a blank tile or something that is not an image\.
+
+```csharp
+public const int RefetchCount = 2;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.Constants.OrtoFetch.RetryCount'></a>
+
+## OrtoFetch\.RetryCount Field
+
+The number of times one request is retried after a transient transport failure\.
+
+```csharp
+public const int RetryCount = 2;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.Constants.OrtoFetch.RetryDelay'></a>
+
+## OrtoFetch\.RetryDelay Field
+
+The delay before a refetch, and before the first transport retry \(doubling after that\)\.
+
+```csharp
+public static readonly TimeSpan RetryDelay;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
+
 <a name='DiGi.GIS.Constants.OrtoUsability'></a>
 
 ## OrtoUsability Class

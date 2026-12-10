@@ -3,7 +3,6 @@ using DiGi.Geometry.Planar.Classes;
 using DiGi.GIS.Classes;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
@@ -61,9 +60,10 @@ namespace DiGi.GIS
 
         /// <summary>
         /// Asynchronously downloads data from a dictionary of URLs and returns the results as byte arrays.
+        /// <para>Validated like <see cref="BytesDictionary(HttpClient, Dictionary{int, string}, int)"/>.</para>
         /// </summary>
         /// <param name="ortoDataUrlDictionary">A dictionary mapping years to their respective data source URLs.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded byte arrays, or null if the input dictionary is null or empty.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded images, or null if the input dictionary is null or empty or any year could not be fetched.</returns>
         public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this Dictionary<int, string>? ortoDataUrlDictionary)
         {
             if (ortoDataUrlDictionary == null || ortoDataUrlDictionary.Count == 0)
@@ -71,52 +71,9 @@ namespace DiGi.GIS
                 return null;
             }
 
-            Func<int, string, Task<(int, byte[])?>> func = new(async (year, url) =>
-            {
-                using HttpClient httpClient = new();
+            using HttpClient httpClient = new();
 
-                try
-                {
-                    HttpResponseMessage response = await httpClient.GetAsync(url);
-                    if (response == null || !response.IsSuccessStatusCode)
-                    {
-                        return null;
-                    }
-
-                    using Stream stream = await response.Content.ReadAsStreamAsync();
-                    using MemoryStream memoryStream = new();
-
-                    stream.CopyTo(memoryStream);
-                    return (year, memoryStream.ToArray());
-                }
-                catch
-                {
-                }
-
-                return null;
-            });
-
-            List<Task<(int, byte[])?>> tasks = [];
-
-            foreach (KeyValuePair<int, string> keyValuePair in ortoDataUrlDictionary)
-            {
-                tasks.Add(func(keyValuePair.Key, keyValuePair.Value));
-            }
-
-            (int, byte[])?[] responses = await Task.WhenAll(tasks);
-
-            Dictionary<int, byte[]> result = [];
-            for (int i = 0; i < responses.Length; i++)
-            {
-                (int, byte[])? response = responses[i];
-
-                if (response != null && response.HasValue)
-                {
-                    result[response.Value.Item1] = response.Value.Item2;
-                }
-            }
-
-            return result;
+            return await BytesDictionary(httpClient, ortoDataUrlDictionary);
         }
 
         /// <summary>
@@ -171,11 +128,12 @@ namespace DiGi.GIS
 
         /// <summary>
         /// Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a concurrency limit.
+        /// <para>Every image is fetched with <see cref="OrtoImageBytesAsync(HttpClient, string, CancellationToken)"/>. A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read.</para>
         /// </summary>
         /// <param name="httpClient">The HTTP client used to perform the network requests.</param>
         /// <param name="ortoDataUrlDictionary">A dictionary mapping years to their respective data source URLs.</param>
         /// <param name="initialRequestCount">The maximum number of concurrent network requests allowed.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded byte arrays, or null if inputs are invalid.</returns>
+        /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched.</returns>
         public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, Dictionary<int, string>? ortoDataUrlDictionary, int initialRequestCount = 8)
         {
             if (ortoDataUrlDictionary == null || ortoDataUrlDictionary.Count == 0 || httpClient == null)
@@ -186,18 +144,12 @@ namespace DiGi.GIS
             // Semaphore limits the number of concurrent network requests
             using SemaphoreSlim semaphoreSlim = new(initialRequestCount);
 
-            List<Task<KeyValuePair<int, byte[]>?>> tasks = [.. ortoDataUrlDictionary.Select(async entry => {
+            List<Task<KeyValuePair<int, byte[]?>>> tasks = [.. ortoDataUrlDictionary.Select(async entry => {
                     await semaphoreSlim.WaitAsync();
                     try
                     {
-                        // Use GetByteArrayAsync for better performance in netstandard 2.0
-                        byte[] bytes = await httpClient.GetByteArrayAsync(entry.Value).ConfigureAwait(false);
-                        return (KeyValuePair<int, byte[]>?)new KeyValuePair<int, byte[]>(entry.Key, bytes);
-                    }
-                    catch (Exception)
-                    {
-                        // Log exception if needed
-                        return null;
+                        byte[]? bytes = await httpClient.OrtoImageBytesAsync(entry.Value).ConfigureAwait(false);
+                        return new KeyValuePair<int, byte[]?>(entry.Key, bytes);
                     }
                     finally
                     {
@@ -205,14 +157,20 @@ namespace DiGi.GIS
                     }
                 })];
 
-            KeyValuePair<int, byte[]>?[] results = await Task.WhenAll(tasks).ConfigureAwait(false);
+            KeyValuePair<int, byte[]?>[] keyValuePairs = await Task.WhenAll(tasks).ConfigureAwait(false);
 
             Dictionary<int, byte[]> finalDictionary = [];
-            foreach (KeyValuePair<int, byte[]>? result in results)
+            foreach (KeyValuePair<int, byte[]?> keyValuePair in keyValuePairs)
             {
-                if (result.HasValue)
+                // A year that could not be fetched fails the whole read: a shortened series would be taken for a complete one.
+                if (keyValuePair.Value is null)
                 {
-                    finalDictionary[result.Value.Key] = result.Value.Value;
+                    return null;
+                }
+
+                if (!keyValuePair.Value.IsOrtoJpegBlank())
+                {
+                    finalDictionary[keyValuePair.Key] = keyValuePair.Value;
                 }
             }
 

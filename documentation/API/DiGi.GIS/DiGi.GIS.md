@@ -1372,7 +1372,7 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains the OrtoDatas if successful; otherwise, null\.
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
 <a name='DiGi.GIS.Create.OrtoDatas(thisDiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_)'></a>
 
@@ -1429,7 +1429,7 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains the OrtoDatas if successful; otherwise, null\.
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
 <a name='DiGi.GIS.Create.OrtoDatas(thisDiGi.GIS.Classes.OrtoDatas,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,int)'></a>
 
@@ -1517,7 +1517,7 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains the OrtoDatas if successful; otherwise, null\.
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
 <a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_)'></a>
 
@@ -1580,7 +1580,7 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains the OrtoDatas if successful; otherwise, null\.
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
 <a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_)'></a>
 
@@ -1649,7 +1649,7 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains the OrtoDatas if successful; otherwise, null\.
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
 <a name='DiGi.GIS.Create.OrtoRanges(DiGi.GIS.Classes.GISModel,System.Collections.Generic.IEnumerable_string_,DiGi.GIS.Classes.OrtoRangeOptions,double)'></a>
 
@@ -3022,6 +3022,8 @@ A task that represents the asynchronous operation\. The task result contains a d
 
 Asynchronously downloads data from a dictionary of URLs and returns the results as byte arrays\.
 
+Validated like [BytesDictionary\(this HttpClient, Dictionary&lt;int,string&gt;, int\)](DiGi.GIS.md#DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int) 'DiGi\.GIS\.Query\.BytesDictionary\(this System\.Net\.Http\.HttpClient, System\.Collections\.Generic\.Dictionary\<int,string\>, int\)').
+
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary);
 ```
@@ -3035,7 +3037,7 @@ A dictionary mapping years to their respective data source URLs\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded byte arrays, or null if the input dictionary is null or empty\.
+A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if the input dictionary is null or empty or any year could not be fetched\.
 
 <a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int)'></a>
 
@@ -3088,6 +3090,8 @@ A task that represents the asynchronous operation\. The task result contains a d
 
 Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a concurrency limit\.
 
+Every image is fetched with [OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)'). A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read.
+
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary, int initialRequestCount=8);
 ```
@@ -3113,7 +3117,7 @@ The maximum number of concurrent network requests allowed\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded byte arrays, or null if inputs are invalid\.
+A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched\.
 
 <a name='DiGi.GIS.Query.CalculatedYearBuilt(thisSystem.Collections.Generic.IEnumerable_DiGi.GIS.Classes.YearBuiltData_)'></a>
 
@@ -4538,6 +4542,43 @@ Whether to force the resulting bounding box to be square\.
 #### Returns
 [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')  
 A dictionary mapping years to their corresponding orthodata URLs, or null if the building or years are null\.
+
+<a name='DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken)'></a>
+
+## Query\.OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\) Method
+
+Asynchronously fetches one orthophoto image, asking again when the answer is not usable imagery\.
+
+Transient transport failures are retried by [ResponseBytesAsync\(this HttpClient, string, int, TimeSpan, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.ResponseBytesAsync(thisSystem.Net.Http.HttpClient,string,int,System.TimeSpan,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.ResponseBytesAsync\(this System\.Net\.Http\.HttpClient, string, int, System\.TimeSpan, System\.Threading\.CancellationToken\)'). The GUGiK WMS also reports faults with HTTP 200, as a service exception document or as a uniform white JPEG, so both are asked for again [RefetchCount](DiGi.GIS.Constants.md#DiGi.GIS.Constants.OrtoFetch.RefetchCount 'DiGi\.GIS\.Constants\.OrtoFetch\.RefetchCount') times.
+
+A tile that stays blank is returned as it is, because it is also how the service answers a year it holds no imagery for; check it with [IsOrtoJpegBlank\(this byte\[\]\)](DiGi.GIS.md#DiGi.GIS.Query.IsOrtoJpegBlank(thisbyte[]) 'DiGi\.GIS\.Query\.IsOrtoJpegBlank\(this byte\[\]\)').
+
+```csharp
+public static System.Threading.Tasks.Task<byte[]?> OrtoImageBytesAsync(this System.Net.Http.HttpClient? httpClient, string? url, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to send the request\.
+
+<a name='DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).url'></a>
+
+`url` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The request URL\.
+
+<a name='DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The image, possibly blank, or null when the arguments are missing, the request fails, or the service never answers with an image\.
 
 <a name='DiGi.GIS.Query.OrtoImageProbesAsync(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,string,System.Collections.Generic.IEnumerable_string_,int,System.Func_byte[],bool_,int,System.TimeSpan,double,System.Threading.CancellationToken)'></a>
 
