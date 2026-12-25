@@ -215,6 +215,27 @@ The source locality type from the BDOT10k system\.
 [AdministrativeSubdivisionType](DiGi.GIS.Enums.md#DiGi.GIS.Enums.AdministrativeSubdivisionType 'DiGi\.GIS\.Enums\.AdministrativeSubdivisionType')  
 The equivalent administrative subdivision type in the DiGi GIS system\.
 
+<a name='DiGi.GIS.Convert.ToDiGi(thisDiGi.BDOT10k.Enums.OT_ZrodloDanych)'></a>
+
+## Convert\.ToDiGi\(this OT\_ZrodloDanych\) Method
+
+Converts an [DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych](https://learn.microsoft.com/en-us/dotnet/api/digi.bdot10k.enums.ot_zrodlodanych 'DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych') value to its corresponding [BuildingGeometrySource](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource 'DiGi\.GIS\.Enums\.BuildingGeometrySource') value\.
+
+```csharp
+public static DiGi.GIS.Enums.BuildingGeometrySource ToDiGi(this DiGi.BDOT10k.Enums.OT_ZrodloDanych oT_ZrodloDanych);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Convert.ToDiGi(thisDiGi.BDOT10k.Enums.OT_ZrodloDanych).oT_ZrodloDanych'></a>
+
+`oT_ZrodloDanych` [DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych](https://learn.microsoft.com/en-us/dotnet/api/digi.bdot10k.enums.ot_zrodlodanych 'DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych')
+
+The source [DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych](https://learn.microsoft.com/en-us/dotnet/api/digi.bdot10k.enums.ot_zrodlodanych 'DiGi\.BDOT10k\.Enums\.OT\_ZrodloDanych') value to convert\.
+
+#### Returns
+[BuildingGeometrySource](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource 'DiGi\.GIS\.Enums\.BuildingGeometrySource')  
+The equivalent [BuildingGeometrySource](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource 'DiGi\.GIS\.Enums\.BuildingGeometrySource') value, or [Undefined](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource.Undefined 'DiGi\.GIS\.Enums\.BuildingGeometrySource\.Undefined') for a value outside the code list\.
+
 <a name='DiGi.GIS.Convert.ToDiGi(thisDiGi.GIS.Classes.AddressPoint)'></a>
 
 ## Convert\.ToDiGi\(this AddressPoint\) Method

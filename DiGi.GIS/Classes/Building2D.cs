@@ -25,8 +25,11 @@ namespace DiGi.GIS.Classes
         [JsonInclude, JsonPropertyName("BuildingPhase")]
         private readonly BuildingPhase? buildingPhase;
 
+        [JsonInclude, JsonPropertyName("GeometrySource")]
+        private readonly BuildingGeometrySource geometrySource;
+
         /// <summary>
-        /// Initializes a new instance of the Building2D class with all required properties
+        /// Initializes a new instance of the Building2D class with all required properties and an undefined <see cref="GeometrySource"/>
         /// </summary>
         /// <param name="guid">The unique identifier for the building</param>
         /// <param name="reference">An optional reference string</param>
@@ -36,12 +39,37 @@ namespace DiGi.GIS.Classes
         /// <param name="buildingGeneralFunction">The general function of the building</param>
         /// <param name="buildingSpecificFunctions">The specific functions of the building</param>
         public Building2D(Guid guid, string? reference, PolygonalFace2D? polygonalFace2D, ushort storeys, BuildingPhase? buildingPhase, BuildingGeneralFunction? buildingGeneralFunction, IEnumerable<BuildingSpecificFunction> buildingSpecificFunctions)
+            : this(guid, reference, polygonalFace2D, storeys, buildingPhase, buildingGeneralFunction, buildingSpecificFunctions, BuildingGeometrySource.Undefined)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the Building2D class with all required properties and the source of its footprint geometry
+        /// </summary>
+        /// <param name="guid">The unique identifier for the building</param>
+        /// <param name="reference">An optional reference string</param>
+        /// <param name="polygonalFace2D">The 2D polygonal face geometry</param>
+        /// <param name="storeys">The number of storeys</param>
+        /// <param name="buildingPhase">The current phase of the building</param>
+        /// <param name="buildingGeneralFunction">The general function of the building</param>
+        /// <param name="buildingSpecificFunctions">The specific functions of the building</param>
+        /// <param name="geometrySource">Where the footprint geometry came from</param>
+        public Building2D(
+            Guid guid,
+            string? reference,
+            PolygonalFace2D? polygonalFace2D,
+            ushort storeys,
+            BuildingPhase? buildingPhase,
+            BuildingGeneralFunction? buildingGeneralFunction,
+            IEnumerable<BuildingSpecificFunction> buildingSpecificFunctions,
+            BuildingGeometrySource geometrySource)
             : base(guid, reference, polygonalFace2D)
         {
             this.storeys = storeys;
             this.buildingPhase = buildingPhase;
             this.buildingGeneralFunction = buildingGeneralFunction;
             this.buildingSpecificFunctions = [.. buildingSpecificFunctions];
+            this.geometrySource = geometrySource;
         }
 
         /// <summary>
@@ -57,6 +85,7 @@ namespace DiGi.GIS.Classes
                 buildingPhase = building2D.buildingPhase;
                 buildingGeneralFunction = building2D.buildingGeneralFunction;
                 buildingSpecificFunctions = [.. building2D.buildingSpecificFunctions];
+                geometrySource = building2D.geometrySource;
             }
         }
 
@@ -111,6 +140,18 @@ namespace DiGi.GIS.Classes
             get
             {
                 return buildingGeneralFunction;
+            }
+        }
+
+        /// <summary>
+        /// Gets where the footprint geometry of the building came from; <see cref="BuildingGeometrySource.Undefined"/> when it is not recorded
+        /// </summary>
+        [JsonIgnore]
+        public BuildingGeometrySource GeometrySource
+        {
+            get
+            {
+                return geometrySource;
             }
         }
 

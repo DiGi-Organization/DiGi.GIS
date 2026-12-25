@@ -239,6 +239,95 @@ Other non\-residential buildings\.
 
 Tanks, silos, and storage buildings\.
 
+<a name='DiGi.GIS.Enums.BuildingGeometrySource'></a>
+
+## BuildingGeometrySource Enum
+
+Specifies where the footprint geometry of a building came from \- the BDOT10k `zrodloDanychGeometrycznych` code list \(DiGi\-Organization/DiGi\.GIS\#24\)\. Each description is the text of the code list\.
+
+```csharp
+public enum BuildingGeometrySource
+```
+### Fields
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.Undefined'></a>
+
+`Undefined` 0
+
+The source is not recorded: the building was not converted from a source that states it, or was stored before it was carried\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.EGiB'></a>
+
+`EGiB` 1
+
+The register of land and buildings \(Ewidencja Gruntów i Budynków\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.GESUT'></a>
+
+`GESUT` 2
+
+The register of utility networks \(Geodezyjna Ewidencja Sieci Uzbrojenia Terenu\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.PRG'></a>
+
+`PRG` 3
+
+The state register of boundaries \(Państwowy Rejestr Granic\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.Orthophoto'></a>
+
+`Orthophoto` 4
+
+An orthophoto\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.BDOT500'></a>
+
+`BDOT500` 5
+
+The 1:500 topographic database \(BDOT500\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.BaseMap'></a>
+
+`BaseMap` 6
+
+The base map \(mapa zasadnicza\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.TopographicMap10k'></a>
+
+`TopographicMap10k` 7
+
+The 1:10 000 topographic map\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.BDOT10k'></a>
+
+`BDOT10k` 8
+
+The 1:10 000 topographic database \(BDOT10k\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.NatureProtectionRegister'></a>
+
+`NatureProtectionRegister` 9
+
+The central register of forms of nature protection \(Centralny Rejestr Form Ochrony Przyrody\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.DTM'></a>
+
+`DTM` 10
+
+The digital terrain model \(Numeryczny Model Terenu\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.FieldSurvey'></a>
+
+`FieldSurvey` 11
+
+A field survey \(pomiar terenowy\)\.
+
+<a name='DiGi.GIS.Enums.BuildingGeometrySource.Other'></a>
+
+`Other` 12
+
+Another source\. A BDOT10k object that states no source is also read as this, because the reader starts from it\.
+
 <a name='DiGi.GIS.Enums.BuildingPhase'></a>
 
 ## BuildingPhase Enum

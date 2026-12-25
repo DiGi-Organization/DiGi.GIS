@@ -44,7 +44,8 @@ namespace DiGi.GIS
                 storeys,
                 buildingPhase,
                 buildingGeneralFunction,
-                buildingSpecificFunctions);
+                buildingSpecificFunctions,
+                ToDiGi(oT_BUBD_A.zrodloDanychGeometrycznych));
         }
     }
 }

@@ -1789,7 +1789,7 @@ The Building2D to copy, or null to create an empty instance
 
 ## Building2D\(Guid, string, PolygonalFace2D, ushort, Nullable\<BuildingPhase\>, Nullable\<BuildingGeneralFunction\>, IEnumerable\<BuildingSpecificFunction\>\) Constructor
 
-Initializes a new instance of the Building2D class with all required properties
+Initializes a new instance of the Building2D class with all required properties and an undefined [GeometrySource](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D.GeometrySource 'DiGi\.GIS\.Classes\.Building2D\.GeometrySource')
 
 ```csharp
 public Building2D(System.Guid guid, string? reference, DiGi.Geometry.Planar.Classes.PolygonalFace2D? polygonalFace2D, ushort storeys, System.Nullable<DiGi.GIS.Enums.BuildingPhase> buildingPhase, System.Nullable<DiGi.GIS.Enums.BuildingGeneralFunction> buildingGeneralFunction, System.Collections.Generic.IEnumerable<DiGi.GIS.Enums.BuildingSpecificFunction> buildingSpecificFunctions);
@@ -1837,6 +1837,65 @@ The general function of the building
 `buildingSpecificFunctions` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[BuildingSpecificFunction](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingSpecificFunction 'DiGi\.GIS\.Enums\.BuildingSpecificFunction')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The specific functions of the building
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource)'></a>
+
+## Building2D\(Guid, string, PolygonalFace2D, ushort, Nullable\<BuildingPhase\>, Nullable\<BuildingGeneralFunction\>, IEnumerable\<BuildingSpecificFunction\>, BuildingGeometrySource\) Constructor
+
+Initializes a new instance of the Building2D class with all required properties and the source of its footprint geometry
+
+```csharp
+public Building2D(System.Guid guid, string? reference, DiGi.Geometry.Planar.Classes.PolygonalFace2D? polygonalFace2D, ushort storeys, System.Nullable<DiGi.GIS.Enums.BuildingPhase> buildingPhase, System.Nullable<DiGi.GIS.Enums.BuildingGeneralFunction> buildingGeneralFunction, System.Collections.Generic.IEnumerable<DiGi.GIS.Enums.BuildingSpecificFunction> buildingSpecificFunctions, DiGi.GIS.Enums.BuildingGeometrySource geometrySource);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).guid'></a>
+
+`guid` [System\.Guid](https://learn.microsoft.com/en-us/dotnet/api/system.guid 'System\.Guid')
+
+The unique identifier for the building
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+An optional reference string
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).polygonalFace2D'></a>
+
+`polygonalFace2D` [DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.polygonalface2d 'DiGi\.Geometry\.Planar\.Classes\.PolygonalFace2D')
+
+The 2D polygonal face geometry
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).storeys'></a>
+
+`storeys` [System\.UInt16](https://learn.microsoft.com/en-us/dotnet/api/system.uint16 'System\.UInt16')
+
+The number of storeys
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).buildingPhase'></a>
+
+`buildingPhase` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[BuildingPhase](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingPhase 'DiGi\.GIS\.Enums\.BuildingPhase')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The current phase of the building
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).buildingGeneralFunction'></a>
+
+`buildingGeneralFunction` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[BuildingGeneralFunction](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeneralFunction 'DiGi\.GIS\.Enums\.BuildingGeneralFunction')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The general function of the building
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).buildingSpecificFunctions'></a>
+
+`buildingSpecificFunctions` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[BuildingSpecificFunction](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingSpecificFunction 'DiGi\.GIS\.Enums\.BuildingSpecificFunction')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The specific functions of the building
+
+<a name='DiGi.GIS.Classes.Building2D.Building2D(System.Guid,string,DiGi.Geometry.Planar.Classes.PolygonalFace2D,ushort,System.Nullable_DiGi.GIS.Enums.BuildingPhase_,System.Nullable_DiGi.GIS.Enums.BuildingGeneralFunction_,System.Collections.Generic.IEnumerable_DiGi.GIS.Enums.BuildingSpecificFunction_,DiGi.GIS.Enums.BuildingGeometrySource).geometrySource'></a>
+
+`geometrySource` [BuildingGeometrySource](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource 'DiGi\.GIS\.Enums\.BuildingGeometrySource')
+
+Where the footprint geometry came from
 
 <a name='DiGi.GIS.Classes.Building2D.Building2D(System.Text.Json.Nodes.JsonObject)'></a>
 
@@ -1894,6 +1953,19 @@ public System.Collections.Generic.HashSet<DiGi.GIS.Enums.BuildingSpecificFunctio
 
 #### Property Value
 [System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[BuildingSpecificFunction](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingSpecificFunction 'DiGi\.GIS\.Enums\.BuildingSpecificFunction')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+
+<a name='DiGi.GIS.Classes.Building2D.GeometrySource'></a>
+
+## Building2D\.GeometrySource Property
+
+Gets where the footprint geometry of the building came from; [Undefined](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource.Undefined 'DiGi\.GIS\.Enums\.BuildingGeometrySource\.Undefined') when it is not recorded
+
+```csharp
+public DiGi.GIS.Enums.BuildingGeometrySource GeometrySource { get; }
+```
+
+#### Property Value
+[BuildingGeometrySource](DiGi.GIS.Enums.md#DiGi.GIS.Enums.BuildingGeometrySource 'DiGi\.GIS\.Enums\.BuildingGeometrySource')
 
 <a name='DiGi.GIS.Classes.Building2D.Storeys'></a>
 
