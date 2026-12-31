@@ -10,7 +10,7 @@ namespace DiGi.GIS
     {
         /// <summary>
         /// Asynchronously fetches the body of a GET request, retrying transient failures.
-        /// <para>A non-success status is retried only when <see cref="IsTransient(HttpStatusCode)"/> says so; a transport failure or the client's own timeout is retried as well. The delay doubles after each attempt, and a <c>Retry-After</c> the server sends takes its place for the attempt that follows. Same policy as <see cref="ElevationAsync(HttpClient, Geometry.Planar.Classes.Point2D, int, TimeSpan, CancellationToken)"/>, except that HTTP 500 is not retried.</para>
+        /// <para>A non-success status is retried only when <see cref="IsTransient(HttpStatusCode)"/> says so; a transport failure or the client's own timeout is retried as well. The delay doubles after each attempt, and a <c>Retry-After</c> the server sends takes its place for the attempt that follows, up to a minute. Same policy as <see cref="ElevationAsync(HttpClient, Geometry.Planar.Classes.Point2D, int, TimeSpan, CancellationToken)"/>, except that HTTP 500 is not retried.</para>
         /// <para>The body is returned whatever it contains: the GUGiK services answer service exceptions with HTTP 200, so classifying the content is the caller's job.</para>
         /// </summary>
         /// <param name="httpClient">The HTTP client used to send the request.</param>
@@ -49,7 +49,8 @@ namespace DiGi.GIS
 
                         if (httpResponseMessage.Headers.RetryAfter?.Delta is TimeSpan delta && delta > TimeSpan.Zero)
                         {
-                            delay = delta;
+                            // The server may ask for any time, also one no timer takes.
+                            delay = delta > TimeSpan.FromMinutes(1) ? TimeSpan.FromMinutes(1) : delta;
                         }
                     }
                 }
