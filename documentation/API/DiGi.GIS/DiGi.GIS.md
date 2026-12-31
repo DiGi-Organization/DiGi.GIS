@@ -1540,137 +1540,348 @@ The orthophoto index sheets of the area, used to date every image by the sheet i
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_)'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken)'></a>
 
-## Create\.OrtoDatas\(this HttpClient, BoundingBox2D, string, Range\<int\>, double, bool, int, IEnumerable\<OrtoSheet\>\) Method
+## Create\.OrtoDatas\(this HttpClient, BoundingBox2D, string, Range\<int\>, double, bool, int, IEnumerable\<OrtoSheet\>, CancellationToken\) Method
 
 Asynchronously retrieves orthophoto data for a specific bounding box using a provided HttpClient and year range\.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, string? reference, DiGi.Core.Classes.Range<int>? years, double scale, bool reduce=true, int initialRequestCount=8, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null);
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, string? reference, DiGi.Core.Classes.Range<int>? years, double scale, bool reduce=true, int initialRequestCount=8, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).httpClient'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client used to perform the network requests\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).boundingBox2D'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).boundingBox2D'></a>
 
 `boundingBox2D` [DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.boundingbox2d 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')
 
 The geographic area to retrieve data for\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).reference'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reference'></a>
 
 `reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 A reference string associated with the requested data\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).years'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).years'></a>
 
 `years` [DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
 
 The range of years for which to retrieve orthophoto data\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).scale'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).scale'></a>
 
 `scale` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The scale factor used for the image request\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).reduce'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reduce'></a>
 
 `reduce` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 A value indicating whether to reduce the result set\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).initialRequestCount'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).initialRequestCount'></a>
 
 `initialRequestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The initial number of requests to perform when querying data\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).ortoSheets'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).ortoSheets'></a>
 
 `ortoSheets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoSheet](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoSheet 'DiGi\.GIS\.Classes\.OrtoSheet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The orthophoto index sheets of the area, used to date every image by the sheet it shows \([OrtoData\(int, byte\[\], double, BoundingBox2D, IEnumerable&lt;OrtoSheet&gt;, Nullable&lt;int&gt;\)](DiGi.GIS.md#DiGi.GIS.Create.OrtoData(int,byte[],double,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Nullable_int_) 'DiGi\.GIS\.Create\.OrtoData\(int, byte\[\], double, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.OrtoSheet\>, System\.Nullable\<int\>\)')\); null leaves the images undated\.
 
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_)'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken)'></a>
 
-## Create\.OrtoDatas\(this HttpClient, Building2D, Range\<int\>, double, double, bool, bool, int, IEnumerable\<OrtoSheet\>\) Method
+## Create\.OrtoDatas\(this HttpClient, BoundingBox2D, string, Range\<int\>, double, bool, SemaphoreSlim, IEnumerable\<OrtoSheet\>, CancellationToken\) Method
 
-Asynchronously retrieves orthophoto data for a specified building using a provided HttpClient and within a given range of years\.
+Asynchronously retrieves orthophoto data for a specific bounding box under a limit of concurrent requests that other reads may share\.
 
 ```csharp
-public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.GIS.Classes.Building2D? building2D, DiGi.Core.Classes.Range<int>? years, double offset=5.0, double width=320.0, bool reduce=true, bool squared=false, int initialRequestCount=8, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null);
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, string? reference, DiGi.Core.Classes.Range<int>? years, double scale, bool reduce, System.Threading.SemaphoreSlim? semaphoreSlim, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).httpClient'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client used to perform the network requests\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).building2D'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).boundingBox2D'></a>
 
-`building2D` [Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+`boundingBox2D` [DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.boundingbox2d 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')
 
-The building object used to determine the area of interest\.
+The geographic area to retrieve data for\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).years'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+A reference string associated with the requested data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).years'></a>
 
 `years` [DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
 
 The range of years for which to retrieve orthophoto data\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).offset'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).scale'></a>
 
-`offset` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+`scale` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
-The offset distance to expand the bounding box around the building\.
+The scale factor used for the image request\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).width'></a>
-
-`width` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
-
-The desired width of the resulting image data\.
-
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).reduce'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reduce'></a>
 
 `reduce` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
 A value indicating whether to reduce the result set\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).squared'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).semaphoreSlim'></a>
 
-`squared` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+`semaphoreSlim` [System\.Threading\.SemaphoreSlim](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim 'System\.Threading\.SemaphoreSlim')
 
-A value indicating whether the requested area should be forced into a square shape\.
+The limit of concurrent network requests, shared by every read it is given to; the caller owns it\.
 
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).initialRequestCount'></a>
-
-`initialRequestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
-
-The initial number of requests to perform when querying data\.
-
-<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_).ortoSheets'></a>
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).ortoSheets'></a>
 
 `ortoSheets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoSheet](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoSheet 'DiGi\.GIS\.Classes\.OrtoSheet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 The orthophoto index sheets of the area, used to date every image by the sheet it shows \([OrtoData\(int, byte\[\], double, BoundingBox2D, IEnumerable&lt;OrtoSheet&gt;, Nullable&lt;int&gt;\)](DiGi.GIS.md#DiGi.GIS.Create.OrtoData(int,byte[],double,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Nullable_int_) 'DiGi\.GIS\.Create\.OrtoData\(int, byte\[\], double, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.OrtoSheet\>, System\.Nullable\<int\>\)')\); null leaves the images undated\.
 
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,string,DiGi.Core.Classes.Range_int_,double,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken)'></a>
+
+## Create\.OrtoDatas\(this HttpClient, Building2D, Range\<int\>, double, double, bool, bool, int, IEnumerable\<OrtoSheet\>, CancellationToken\) Method
+
+Asynchronously retrieves orthophoto data for a specified building using a provided HttpClient and within a given range of years\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.GIS.Classes.Building2D? building2D, DiGi.Core.Classes.Range<int>? years, double offset=5.0, double width=320.0, bool reduce=true, bool squared=false, int initialRequestCount=8, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to perform the network requests\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).building2D'></a>
+
+`building2D` [Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+
+The building object used to determine the area of interest\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).years'></a>
+
+`years` [DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
+
+The range of years for which to retrieve orthophoto data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).offset'></a>
+
+`offset` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The offset distance to expand the bounding box around the building\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).width'></a>
+
+`width` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The desired width of the resulting image data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reduce'></a>
+
+`reduce` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether to reduce the result set\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).squared'></a>
+
+`squared` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the requested area should be forced into a square shape\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).initialRequestCount'></a>
+
+`initialRequestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The initial number of requests to perform when querying data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).ortoSheets'></a>
+
+`ortoSheets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoSheet](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoSheet 'DiGi\.GIS\.Classes\.OrtoSheet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The orthophoto index sheets of the area, used to date every image by the sheet it shows \([OrtoData\(int, byte\[\], double, BoundingBox2D, IEnumerable&lt;OrtoSheet&gt;, Nullable&lt;int&gt;\)](DiGi.GIS.md#DiGi.GIS.Create.OrtoData(int,byte[],double,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Nullable_int_) 'DiGi\.GIS\.Create\.OrtoData\(int, byte\[\], double, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.OrtoSheet\>, System\.Nullable\<int\>\)')\); null leaves the images undated\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,int,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken)'></a>
+
+## Create\.OrtoDatas\(this HttpClient, Building2D, Range\<int\>, double, double, bool, bool, SemaphoreSlim, IEnumerable\<OrtoSheet\>, CancellationToken\) Method
+
+Asynchronously retrieves orthophoto data for a specified building under a limit of concurrent requests that other buildings may share\.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatas?> OrtoDatas(this System.Net.Http.HttpClient httpClient, DiGi.GIS.Classes.Building2D? building2D, DiGi.Core.Classes.Range<int>? years, double offset, double width, bool reduce, bool squared, System.Threading.SemaphoreSlim? semaphoreSlim, System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoSheet?>? ortoSheets=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to perform the network requests\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).building2D'></a>
+
+`building2D` [Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+
+The building object used to determine the area of interest\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).years'></a>
+
+`years` [DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
+
+The range of years for which to retrieve orthophoto data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).offset'></a>
+
+`offset` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The offset distance to expand the bounding box around the building\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).width'></a>
+
+`width` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The desired width of the resulting image data\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).reduce'></a>
+
+`reduce` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether to reduce the result set\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).squared'></a>
+
+`squared` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the requested area should be forced into a square shape\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).semaphoreSlim'></a>
+
+`semaphoreSlim` [System\.Threading\.SemaphoreSlim](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim 'System\.Threading\.SemaphoreSlim')
+
+The limit of concurrent network requests, shared by every read it is given to; the caller owns it\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).ortoSheets'></a>
+
+`ortoSheets` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoSheet](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoSheet 'DiGi\.GIS\.Classes\.OrtoSheet')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The orthophoto index sheets of the area, used to date every image by the sheet it shows \([OrtoData\(int, byte\[\], double, BoundingBox2D, IEnumerable&lt;OrtoSheet&gt;, Nullable&lt;int&gt;\)](DiGi.GIS.md#DiGi.GIS.Create.OrtoData(int,byte[],double,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Nullable_int_) 'DiGi\.GIS\.Create\.OrtoData\(int, byte\[\], double, DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.OrtoSheet\>, System\.Nullable\<int\>\)')\); null leaves the images undated\.
+
+<a name='DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken)'></a>
+
+## Create\.OrtoDatasBatchResultAsync\(this HttpClient, OrtoDatasBatch, int, int, IProgress\<int\>, CancellationToken\) Method
+
+Asynchronously fetches the yearly orthophotos of every building of a batch\.
+
+The buildings overlap under one limit of concurrent requests, so the end of one series does not leave the connection idle. Each series is the one [OrtoDatas\(this HttpClient, Building2D, Range&lt;int&gt;, double, double, bool, bool, SemaphoreSlim, IEnumerable&lt;OrtoSheet&gt;, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Create.OrtoDatas(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.Building2D,DiGi.Core.Classes.Range_int_,double,double,bool,bool,System.Threading.SemaphoreSlim,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoSheet_,System.Threading.CancellationToken) 'DiGi\.GIS\.Create\.OrtoDatas\(this System\.Net\.Http\.HttpClient, DiGi\.GIS\.Classes\.Building2D, DiGi\.Core\.Classes\.Range\<int\>, double, double, bool, bool, System\.Threading\.SemaphoreSlim, System\.Collections\.Generic\.IEnumerable\<DiGi\.GIS\.Classes\.OrtoSheet\>, System\.Threading\.CancellationToken\)') gives.
+
+A service that does not answer costs minutes per building in retries. Once [failureCountMax](DiGi.GIS.md#DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).failureCountMax 'DiGi\.GIS\.Create\.OrtoDatasBatchResultAsync\(this System\.Net\.Http\.HttpClient, DiGi\.GIS\.Classes\.OrtoDatasBatch, int, int, System\.IProgress\<int\>, System\.Threading\.CancellationToken\)\.failureCountMax') buildings failed and none succeeded, the rest of the batch is not tried and is named nowhere in the result.
+
+```csharp
+public static System.Threading.Tasks.Task<DiGi.GIS.Classes.OrtoDatasBatchResult?> OrtoDatasBatchResultAsync(this System.Net.Http.HttpClient? httpClient, DiGi.GIS.Classes.OrtoDatasBatch? ortoDatasBatch, int requestCount=8, int failureCountMax=3, System.IProgress<int>? progress=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to perform the network requests\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).ortoDatasBatch'></a>
+
+`ortoDatasBatch` [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch')
+
+The buildings and the image settings\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).requestCount'></a>
+
+`requestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of concurrent requests over all buildings together\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).failureCountMax'></a>
+
+`failureCountMax` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The number of failed buildings, without a single series, after which the batch is given up\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).progress'></a>
+
+`progress` [System\.IProgress&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1 'System\.IProgress\`1')
+
+Told the number of finished buildings after each one\.
+
+<a name='DiGi.GIS.Create.OrtoDatasBatchResultAsync(thisSystem.Net.Http.HttpClient,DiGi.GIS.Classes.OrtoDatasBatch,int,int,System.IProgress_int_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[OrtoDatasBatchResult](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchResult 'DiGi\.GIS\.Classes\.OrtoDatasBatchResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+The result in the order of the batch, or null when the input is unusable\.
 
 <a name='DiGi.GIS.Create.OrtoRanges(DiGi.GIS.Classes.GISModel,System.Collections.Generic.IEnumerable_string_,DiGi.GIS.Classes.OrtoRangeOptions,double)'></a>
 
@@ -3043,7 +3254,7 @@ A task that represents the asynchronous operation\. The task result contains a d
 
 Asynchronously downloads data from a dictionary of URLs and returns the results as byte arrays\.
 
-Validated like [BytesDictionary\(this HttpClient, Dictionary&lt;int,string&gt;, int\)](DiGi.GIS.md#DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int) 'DiGi\.GIS\.Query\.BytesDictionary\(this System\.Net\.Http\.HttpClient, System\.Collections\.Generic\.Dictionary\<int,string\>, int\)').
+Validated like [BytesDictionary\(this HttpClient, Dictionary&lt;int,string&gt;, int, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.BytesDictionary\(this System\.Net\.Http\.HttpClient, System\.Collections\.Generic\.Dictionary\<int,string\>, int, System\.Threading\.CancellationToken\)').
 
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary);
@@ -3060,81 +3271,134 @@ A dictionary mapping years to their respective data source URLs\.
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if the input dictionary is null or empty or any year could not be fetched\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int)'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken)'></a>
 
-## Query\.BytesDictionary\(this HttpClient, BoundingBox2D, IEnumerable\<int\>, double, int\) Method
+## Query\.BytesDictionary\(this HttpClient, BoundingBox2D, IEnumerable\<int\>, double, int, CancellationToken\) Method
 
 Asynchronously retrieves a dictionary of byte arrays for specified years within a bounding box using a provided HttpClient\.
 
 ```csharp
-public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, System.Collections.Generic.IEnumerable<int>? years, double scale, int initialRequestCount=8);
+public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, DiGi.Geometry.Planar.Classes.BoundingBox2D? boundingBox2D, System.Collections.Generic.IEnumerable<int>? years, double scale, int initialRequestCount=8, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int).httpClient'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client used to perform the network requests\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int).boundingBox2D'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).boundingBox2D'></a>
 
 `boundingBox2D` [DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.boundingbox2d 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')
 
 The 2D bounding box defining the area of interest\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int).years'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).years'></a>
 
 `years` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 
 A collection of years for which to retrieve data\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int).scale'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).scale'></a>
 
 `scale` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
 
 The scale factor used for the request\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int).initialRequestCount'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).initialRequestCount'></a>
 
 `initialRequestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of concurrent network requests allowed\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,DiGi.Geometry.Planar.Classes.BoundingBox2D,System.Collections.Generic.IEnumerable_int_,double,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to their corresponding byte arrays, or null if inputs are invalid\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int)'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken)'></a>
 
-## Query\.BytesDictionary\(this HttpClient, Dictionary\<int,string\>, int\) Method
+## Query\.BytesDictionary\(this HttpClient, Dictionary\<int,string\>, int, CancellationToken\) Method
 
 Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a concurrency limit\.
 
-Every image is fetched with [OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)'). A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read.
+The limit counts for this read only; use [BytesDictionary\(this HttpClient, Dictionary&lt;int,string&gt;, SemaphoreSlim, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.BytesDictionary\(this System\.Net\.Http\.HttpClient, System\.Collections\.Generic\.Dictionary\<int,string\>, System\.Threading\.SemaphoreSlim, System\.Threading\.CancellationToken\)') to share one limit between several reads.
 
 ```csharp
-public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary, int initialRequestCount=8);
+public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary, int initialRequestCount=8, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int).httpClient'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken).httpClient'></a>
 
 `httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
 
 The HTTP client used to perform the network requests\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int).ortoDataUrlDictionary'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken).ortoDataUrlDictionary'></a>
 
 `ortoDataUrlDictionary` [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
 
 A dictionary mapping years to their respective data source URLs\.
 
-<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int).initialRequestCount'></a>
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken).initialRequestCount'></a>
 
 `initialRequestCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 The maximum number of concurrent network requests allowed\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken)'></a>
+
+## Query\.BytesDictionary\(this HttpClient, Dictionary\<int,string\>, SemaphoreSlim, CancellationToken\) Method
+
+Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a limit of concurrent requests that other reads may share\.
+
+Every image is fetched with [OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)'). A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read, and the requests of the other years are stopped.
+
+```csharp
+public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary, System.Threading.SemaphoreSlim? semaphoreSlim, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken).httpClient'></a>
+
+`httpClient` [System\.Net\.Http\.HttpClient](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient 'System\.Net\.Http\.HttpClient')
+
+The HTTP client used to perform the network requests\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken).ortoDataUrlDictionary'></a>
+
+`ortoDataUrlDictionary` [System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')
+
+A dictionary mapping years to their respective data source URLs\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken).semaphoreSlim'></a>
+
+`semaphoreSlim` [System\.Threading\.SemaphoreSlim](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim 'System\.Threading\.SemaphoreSlim')
+
+The limit of concurrent network requests, shared by every read it is given to; the caller owns it\.
+
+<a name='DiGi.GIS.Query.BytesDictionary(thisSystem.Net.Http.HttpClient,System.Collections.Generic.Dictionary_int,string_,System.Threading.SemaphoreSlim,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\. A cancel stops the running requests\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  

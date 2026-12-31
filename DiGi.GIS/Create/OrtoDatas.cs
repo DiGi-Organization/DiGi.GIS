@@ -5,6 +5,7 @@ using DiGi.GIS.Classes;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DiGi.GIS
@@ -66,6 +67,7 @@ namespace DiGi.GIS
         /// <param name="squared">A value indicating whether the requested area should be forced into a square shape.</param>
         /// <param name="initialRequestCount">The initial number of requests to perform when querying data.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(
             this HttpClient httpClient,
@@ -76,7 +78,39 @@ namespace DiGi.GIS
             bool reduce = true,
             bool squared = false,
             int initialRequestCount = 8,
-            IEnumerable<OrtoSheet?>? ortoSheets = null)
+            IEnumerable<OrtoSheet?>? ortoSheets = null,
+            CancellationToken cancellationToken = default)
+        {
+            using SemaphoreSlim semaphoreSlim = new(initialRequestCount);
+
+            return await OrtoDatas(httpClient, building2D, years, offset, width, reduce, squared, semaphoreSlim, ortoSheets, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Asynchronously retrieves orthophoto data for a specified building under a limit of concurrent requests that other buildings may share.
+        /// </summary>
+        /// <param name="httpClient">The HTTP client used to perform the network requests.</param>
+        /// <param name="building2D">The building object used to determine the area of interest.</param>
+        /// <param name="years">The range of years for which to retrieve orthophoto data.</param>
+        /// <param name="offset">The offset distance to expand the bounding box around the building.</param>
+        /// <param name="width">The desired width of the resulting image data.</param>
+        /// <param name="reduce">A value indicating whether to reduce the result set.</param>
+        /// <param name="squared">A value indicating whether the requested area should be forced into a square shape.</param>
+        /// <param name="semaphoreSlim">The limit of concurrent network requests, shared by every read it is given to; the caller owns it.</param>
+        /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
+        public static async Task<OrtoDatas?> OrtoDatas(
+            this HttpClient httpClient,
+            Building2D? building2D,
+            Range<int>? years,
+            double offset,
+            double width,
+            bool reduce,
+            bool squared,
+            SemaphoreSlim? semaphoreSlim,
+            IEnumerable<OrtoSheet?>? ortoSheets = null,
+            CancellationToken cancellationToken = default)
         {
             if (building2D is null || years is null || httpClient is null)
             {
@@ -105,7 +139,7 @@ namespace DiGi.GIS
 
             double scale = width / boundingBox2D.Width;
 
-            return await OrtoDatas(httpClient, boundingBox2D, building2D.Reference, years, scale, reduce, initialRequestCount, ortoSheets);
+            return await OrtoDatas(httpClient, boundingBox2D, building2D.Reference, years, scale, reduce, semaphoreSlim, ortoSheets, cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>
@@ -208,6 +242,7 @@ namespace DiGi.GIS
         /// <param name="reduce">A value indicating whether to reduce the result set.</param>
         /// <param name="initialRequestCount">The initial number of requests to perform when querying data.</param>
         /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
         public static async Task<OrtoDatas?> OrtoDatas(
             this HttpClient httpClient,
@@ -217,9 +252,39 @@ namespace DiGi.GIS
             double scale,
             bool reduce = true,
             int initialRequestCount = 8,
-            IEnumerable<OrtoSheet?>? ortoSheets = null)
+            IEnumerable<OrtoSheet?>? ortoSheets = null,
+            CancellationToken cancellationToken = default)
         {
-            if (boundingBox2D is null || httpClient is null)
+            using SemaphoreSlim semaphoreSlim = new(initialRequestCount);
+
+            return await OrtoDatas(httpClient, boundingBox2D, reference, years, scale, reduce, semaphoreSlim, ortoSheets, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Asynchronously retrieves orthophoto data for a specific bounding box under a limit of concurrent requests that other reads may share.
+        /// </summary>
+        /// <param name="httpClient">The HTTP client used to perform the network requests.</param>
+        /// <param name="boundingBox2D">The geographic area to retrieve data for.</param>
+        /// <param name="reference">A reference string associated with the requested data.</param>
+        /// <param name="years">The range of years for which to retrieve orthophoto data.</param>
+        /// <param name="scale">The scale factor used for the image request.</param>
+        /// <param name="reduce">A value indicating whether to reduce the result set.</param>
+        /// <param name="semaphoreSlim">The limit of concurrent network requests, shared by every read it is given to; the caller owns it.</param>
+        /// <param name="ortoSheets">The orthophoto index sheets of the area, used to date every image by the sheet it shows (<see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>); null leaves the images undated.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains the OrtoDatas, empty when the area has no imagery, or null when the input is unusable or any year could not be fetched.</returns>
+        public static async Task<OrtoDatas?> OrtoDatas(
+            this HttpClient httpClient,
+            BoundingBox2D? boundingBox2D,
+            string? reference,
+            Range<int>? years,
+            double scale,
+            bool reduce,
+            SemaphoreSlim? semaphoreSlim,
+            IEnumerable<OrtoSheet?>? ortoSheets = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (boundingBox2D is null || httpClient is null || semaphoreSlim is null)
             {
                 return null;
             }
@@ -234,7 +299,7 @@ namespace DiGi.GIS
 
             if (yearsList.Count != 0)
             {
-                Dictionary<int, byte[]>? dictionary = await Query.BytesDictionary(httpClient, boundingBox2D, yearsList, scale, initialRequestCount);
+                Dictionary<int, byte[]>? dictionary = await Query.BytesDictionary(httpClient, Query.OrtoDataUrlDictionary(boundingBox2D, yearsList, scale), semaphoreSlim, cancellationToken).ConfigureAwait(false);
                 if (dictionary is null)
                 {
                     return null;
@@ -262,6 +327,7 @@ namespace DiGi.GIS
 
             return result;
         }
+
         /// <summary>
         /// Re-dates a stored orthophoto series by the orthophoto sheet index: every image is rebuilt with <see cref="OrtoData(int, byte[], double, BoundingBox2D, IEnumerable{OrtoSheet}, int?)"/>, dated against the last year of its run (<see cref="Query.OrtoDataRunEndYears"/>).
         /// <para>Stored series were reduced when they were fetched, so their runs of identical images are gone and <see cref="Query.ContentRunEndYears"/> cannot be used; each image is taken to stand for every year up to the next stored image. The area of an image is rebuilt from its location, scale and size (<see cref="OrtoData.GetBoundingBox(Enums.GeometryContext)"/>); an image whose size cannot be read is kept unchanged.</para>

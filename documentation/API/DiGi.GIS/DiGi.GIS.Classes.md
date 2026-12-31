@@ -8019,6 +8019,421 @@ System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator();
 
 Implements [GetEnumerator\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable.getenumerator 'System\.Collections\.IEnumerable\.GetEnumerator')
 
+<a name='DiGi.GIS.Classes.OrtoDatasBatch'></a>
+
+## OrtoDatasBatch Class
+
+The buildings one job fetches the yearly orthophotos of, together with everything the images depend on\.
+
+The years stand here, not in the code that downloads, so that the result follows from the batch alone and not from the clock of the machine.
+
+```csharp
+public class OrtoDatasBatch : DiGi.Core.Classes.SerializableObject, DiGi.GIS.Interfaces.IGISSerializableObject, DiGi.GIS.Interfaces.IGISObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → OrtoDatasBatch
+
+Implements [IGISSerializableObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISSerializableObject 'DiGi\.GIS\.Interfaces\.IGISSerializableObject'), [IGISObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISObject 'DiGi\.GIS\.Interfaces\.IGISObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(DiGi.GIS.Classes.OrtoDatasBatch)'></a>
+
+## OrtoDatasBatch\(OrtoDatasBatch\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch') class by copying an existing instance\.
+
+```csharp
+public OrtoDatasBatch(DiGi.GIS.Classes.OrtoDatasBatch? ortoDatasBatch);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(DiGi.GIS.Classes.OrtoDatasBatch).ortoDatasBatch'></a>
+
+`ortoDatasBatch` [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch')
+
+The source batch to copy from\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool)'></a>
+
+## OrtoDatasBatch\(IEnumerable\<OrtoDatasBatchItem\>, Range\<int\>, double, double, bool, bool\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch') class\.
+
+```csharp
+public OrtoDatasBatch(System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoDatasBatchItem?>? ortoDatasBatchItems, DiGi.Core.Classes.Range<int>? years, double offset=5.0, double width=320.0, bool reduce=true, bool squared=true);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).ortoDatasBatchItems'></a>
+
+`ortoDatasBatchItems` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The buildings of the batch\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).years'></a>
+
+`years` [DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
+
+The years to fetch\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).offset'></a>
+
+`offset` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The distance in metres the area reaches beyond the building\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).width'></a>
+
+`width` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The width of an image in pixels\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).reduce'></a>
+
+`reduce` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether an image equal to the one before it is left out\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatasBatchItem_,DiGi.Core.Classes.Range_int_,double,double,bool,bool).squared'></a>
+
+`squared` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+Whether the area is made square\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Text.Json.Nodes.JsonObject)'></a>
+
+## OrtoDatasBatch\(JsonObject\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch') class from a JSON object\.
+
+```csharp
+public OrtoDatasBatch(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatch(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the batch data\.
+### Properties
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.Offset'></a>
+
+## OrtoDatasBatch\.Offset Property
+
+Gets the distance in metres the area reaches beyond the building\.
+
+```csharp
+public double Offset { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.OrtoDatasBatchItems'></a>
+
+## OrtoDatasBatch\.OrtoDatasBatchItems Property
+
+Gets clones of the buildings of the batch\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GIS.Classes.OrtoDatasBatchItem>? OrtoDatasBatchItems { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.Reduce'></a>
+
+## OrtoDatasBatch\.Reduce Property
+
+Gets a value indicating whether an image equal to the one before it is left out\.
+
+```csharp
+public bool Reduce { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.Squared'></a>
+
+## OrtoDatasBatch\.Squared Property
+
+Gets a value indicating whether the area is made square\.
+
+```csharp
+public bool Squared { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.Width'></a>
+
+## OrtoDatasBatch\.Width Property
+
+Gets the width of an image in pixels\.
+
+```csharp
+public double Width { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatch.Years'></a>
+
+## OrtoDatasBatch\.Years Property
+
+Gets a clone of the years to fetch\.
+
+```csharp
+public DiGi.Core.Classes.Range<int>? Years { get; }
+```
+
+#### Property Value
+[DiGi\.Core\.Classes\.Range&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.range-1 'DiGi\.Core\.Classes\.Range\`1')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem'></a>
+
+## OrtoDatasBatchItem Class
+
+One building of an [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch'), with the queue entry it was taken from\.
+
+```csharp
+public class OrtoDatasBatchItem : DiGi.Core.Classes.SerializableObject, DiGi.GIS.Interfaces.IGISSerializableObject, DiGi.GIS.Interfaces.IGISObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → OrtoDatasBatchItem
+
+Implements [IGISSerializableObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISSerializableObject 'DiGi\.GIS\.Interfaces\.IGISSerializableObject'), [IGISObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISObject 'DiGi\.GIS\.Interfaces\.IGISObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject')
+### Constructors
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(DiGi.GIS.Classes.OrtoDatasBatchItem)'></a>
+
+## OrtoDatasBatchItem\(OrtoDatasBatchItem\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem') class by copying an existing instance\.
+
+```csharp
+public OrtoDatasBatchItem(DiGi.GIS.Classes.OrtoDatasBatchItem? ortoDatasBatchItem);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(DiGi.GIS.Classes.OrtoDatasBatchItem).ortoDatasBatchItem'></a>
+
+`ortoDatasBatchItem` [OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem')
+
+The source item to copy from\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(long,System.Nullable_int_,DiGi.GIS.Classes.Building2D)'></a>
+
+## OrtoDatasBatchItem\(long, Nullable\<int\>, Building2D\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem') class\.
+
+```csharp
+public OrtoDatasBatchItem(long id, System.Nullable<int> countyId, DiGi.GIS.Classes.Building2D? building2D);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(long,System.Nullable_int_,DiGi.GIS.Classes.Building2D).id'></a>
+
+`id` [System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+The id of the entry in the update queue\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(long,System.Nullable_int_,DiGi.GIS.Classes.Building2D).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The id of the county part the entry was queued under, never the county code\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(long,System.Nullable_int_,DiGi.GIS.Classes.Building2D).building2D'></a>
+
+`building2D` [Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+
+The building to fetch the images of\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(System.Text.Json.Nodes.JsonObject)'></a>
+
+## OrtoDatasBatchItem\(JsonObject\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchItem](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchItem 'DiGi\.GIS\.Classes\.OrtoDatasBatchItem') class from a JSON object\.
+
+```csharp
+public OrtoDatasBatchItem(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.OrtoDatasBatchItem(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the item data\.
+### Properties
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.Building2D'></a>
+
+## OrtoDatasBatchItem\.Building2D Property
+
+Gets a clone of the building to fetch the images of\.
+
+```csharp
+public DiGi.GIS.Classes.Building2D? Building2D { get; }
+```
+
+#### Property Value
+[Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.CountyId'></a>
+
+## OrtoDatasBatchItem\.CountyId Property
+
+Gets the id of the county part the entry was queued under, never the county code\.
+
+```csharp
+public System.Nullable<int> CountyId { get; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchItem.Id'></a>
+
+## OrtoDatasBatchItem\.Id Property
+
+Gets the id of the entry in the update queue\.
+
+```csharp
+public long Id { get; }
+```
+
+#### Property Value
+[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult'></a>
+
+## OrtoDatasBatchResult Class
+
+What became of the buildings of an [OrtoDatasBatch](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatch 'DiGi\.GIS\.Classes\.OrtoDatasBatch')\.
+
+A building of the batch that is named in none of the three lists was not tried: the download stopped before it.
+
+```csharp
+public class OrtoDatasBatchResult : DiGi.Core.Classes.SerializableObject, DiGi.GIS.Interfaces.IGISSerializableObject, DiGi.GIS.Interfaces.IGISObject, DiGi.Core.Interfaces.IObject, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IResult
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → OrtoDatasBatchResult
+
+Implements [IGISSerializableObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISSerializableObject 'DiGi\.GIS\.Interfaces\.IGISSerializableObject'), [IGISObject](DiGi.GIS.Interfaces.md#DiGi.GIS.Interfaces.IGISObject 'DiGi\.GIS\.Interfaces\.IGISObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IResult](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iresult 'DiGi\.Core\.Interfaces\.IResult')
+### Constructors
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(DiGi.GIS.Classes.OrtoDatasBatchResult)'></a>
+
+## OrtoDatasBatchResult\(OrtoDatasBatchResult\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchResult](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchResult 'DiGi\.GIS\.Classes\.OrtoDatasBatchResult') class by copying an existing instance\.
+
+```csharp
+public OrtoDatasBatchResult(DiGi.GIS.Classes.OrtoDatasBatchResult? ortoDatasBatchResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(DiGi.GIS.Classes.OrtoDatasBatchResult).ortoDatasBatchResult'></a>
+
+`ortoDatasBatchResult` [OrtoDatasBatchResult](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchResult 'DiGi\.GIS\.Classes\.OrtoDatasBatchResult')
+
+The source result to copy from\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_)'></a>
+
+## OrtoDatasBatchResult\(IEnumerable\<OrtoDatas\>, IEnumerable\<string\>, IEnumerable\<string\>\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchResult](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchResult 'DiGi\.GIS\.Classes\.OrtoDatasBatchResult') class\.
+
+```csharp
+public OrtoDatasBatchResult(System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoDatas?>? ortoDatasList, System.Collections.Generic.IEnumerable<string>? references_Empty, System.Collections.Generic.IEnumerable<string>? references_Failed);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).ortoDatasList'></a>
+
+`ortoDatasList` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The complete series, one per building\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).references_Empty'></a>
+
+`references_Empty` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The buildings the service holds no imagery of\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_string_,System.Collections.Generic.IEnumerable_string_).references_Failed'></a>
+
+`references_Failed` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The buildings with a year that could not be fetched\.
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Text.Json.Nodes.JsonObject)'></a>
+
+## OrtoDatasBatchResult\(JsonObject\) Constructor
+
+Initializes a new instance of the [OrtoDatasBatchResult](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatasBatchResult 'DiGi\.GIS\.Classes\.OrtoDatasBatchResult') class from a JSON object\.
+
+```csharp
+public OrtoDatasBatchResult(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasBatchResult(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing the result data\.
+### Properties
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.OrtoDatasList'></a>
+
+## OrtoDatasBatchResult\.OrtoDatasList Property
+
+Gets the complete series, one per building\. The list is new, the series in it are the held ones: a clone of one is a JSON round trip of all its images\.
+
+```csharp
+public System.Collections.Generic.List<DiGi.GIS.Classes.OrtoDatas>? OrtoDatasList { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.References_Empty'></a>
+
+## OrtoDatasBatchResult\.References\_Empty Property
+
+Gets the references of the buildings the service holds no imagery of\.
+
+```csharp
+public System.Collections.Generic.List<string>? References_Empty { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.GIS.Classes.OrtoDatasBatchResult.References_Failed'></a>
+
+## OrtoDatasBatchResult\.References\_Failed Property
+
+Gets the references of the buildings with a year that could not be fetched\.
+
+```csharp
+public System.Collections.Generic.List<string>? References_Failed { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.GIS.Classes.OrtoDatasBuilding2DOptions'></a>
 
 ## OrtoDatasBuilding2DOptions Class

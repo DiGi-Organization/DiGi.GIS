@@ -60,7 +60,7 @@ namespace DiGi.GIS
 
         /// <summary>
         /// Asynchronously downloads data from a dictionary of URLs and returns the results as byte arrays.
-        /// <para>Validated like <see cref="BytesDictionary(HttpClient, Dictionary{int, string}, int)"/>.</para>
+        /// <para>Validated like <see cref="BytesDictionary(HttpClient, Dictionary{int, string}, int, CancellationToken)"/>.</para>
         /// </summary>
         /// <param name="ortoDataUrlDictionary">A dictionary mapping years to their respective data source URLs.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded images, or null if the input dictionary is null or empty or any year could not be fetched.</returns>
@@ -108,8 +108,9 @@ namespace DiGi.GIS
         /// <param name="years">A collection of years for which to retrieve data.</param>
         /// <param name="scale">The scale factor used for the request.</param>
         /// <param name="initialRequestCount">The maximum number of concurrent network requests allowed.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to their corresponding byte arrays, or null if inputs are invalid.</returns>
-        public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, BoundingBox2D? boundingBox2D, IEnumerable<int>? years, double scale, int initialRequestCount = 8)
+        public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, BoundingBox2D? boundingBox2D, IEnumerable<int>? years, double scale, int initialRequestCount = 8, CancellationToken cancellationToken = default)
         {
             if (years == null || httpClient is null)
             {
@@ -123,41 +124,74 @@ namespace DiGi.GIS
 
             Dictionary<int, string>? ortoDataUrlDictionary = OrtoDataUrlDictionary(boundingBox2D, years, scale);
 
-            return await BytesDictionary(httpClient, ortoDataUrlDictionary, initialRequestCount);
+            return await BytesDictionary(httpClient, ortoDataUrlDictionary, initialRequestCount, cancellationToken);
         }
 
         /// <summary>
         /// Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a concurrency limit.
-        /// <para>Every image is fetched with <see cref="OrtoImageBytesAsync(HttpClient, string, CancellationToken)"/>. A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read.</para>
+        /// <para>The limit counts for this read only; use <see cref="BytesDictionary(HttpClient, Dictionary{int, string}, SemaphoreSlim, CancellationToken)"/> to share one limit between several reads.</para>
         /// </summary>
         /// <param name="httpClient">The HTTP client used to perform the network requests.</param>
         /// <param name="ortoDataUrlDictionary">A dictionary mapping years to their respective data source URLs.</param>
         /// <param name="initialRequestCount">The maximum number of concurrent network requests allowed.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched.</returns>
-        public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, Dictionary<int, string>? ortoDataUrlDictionary, int initialRequestCount = 8)
+        public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, Dictionary<int, string>? ortoDataUrlDictionary, int initialRequestCount = 8, CancellationToken cancellationToken = default)
         {
-            if (ortoDataUrlDictionary == null || ortoDataUrlDictionary.Count == 0 || httpClient == null)
+            using SemaphoreSlim semaphoreSlim = new(initialRequestCount);
+
+            return await BytesDictionary(httpClient, ortoDataUrlDictionary, semaphoreSlim, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a limit of concurrent requests that other reads may share.
+        /// <para>Every image is fetched with <see cref="OrtoImageBytesAsync(HttpClient, string, CancellationToken)"/>. A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read, and the requests of the other years are stopped.</para>
+        /// </summary>
+        /// <param name="httpClient">The HTTP client used to perform the network requests.</param>
+        /// <param name="ortoDataUrlDictionary">A dictionary mapping years to their respective data source URLs.</param>
+        /// <param name="semaphoreSlim">The limit of concurrent network requests, shared by every read it is given to; the caller owns it.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. A cancel stops the running requests.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched.</returns>
+        public static async Task<Dictionary<int, byte[]>?> BytesDictionary(this HttpClient httpClient, Dictionary<int, string>? ortoDataUrlDictionary, SemaphoreSlim? semaphoreSlim, CancellationToken cancellationToken = default)
+        {
+            if (ortoDataUrlDictionary == null || ortoDataUrlDictionary.Count == 0 || httpClient == null || semaphoreSlim == null)
             {
                 return null;
             }
 
-            // Semaphore limits the number of concurrent network requests
-            using SemaphoreSlim semaphoreSlim = new(initialRequestCount);
+            using CancellationTokenSource cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
 
             List<Task<KeyValuePair<int, byte[]?>>> tasks = [.. ortoDataUrlDictionary.Select(async entry => {
-                    await semaphoreSlim.WaitAsync();
+                    byte[]? bytes = null;
                     try
                     {
-                        byte[]? bytes = await httpClient.OrtoImageBytesAsync(entry.Value).ConfigureAwait(false);
-                        return new KeyValuePair<int, byte[]?>(entry.Key, bytes);
+                        await semaphoreSlim.WaitAsync(cancellationTokenSource.Token).ConfigureAwait(false);
+                        try
+                        {
+                            bytes = await httpClient.OrtoImageBytesAsync(entry.Value, cancellationTokenSource.Token).ConfigureAwait(false);
+                        }
+                        finally
+                        {
+                            semaphoreSlim.Release();
+                        }
                     }
-                    finally
+                    catch (OperationCanceledException) when (cancellationTokenSource.IsCancellationRequested)
                     {
-                        semaphoreSlim.Release();
+                        // Another year failed or the caller cancelled; the latter is rethrown once every request has ended.
                     }
+
+                    // The read fails as a whole, so the other years need not be asked for any more.
+                    if (bytes is null)
+                    {
+                        cancellationTokenSource.Cancel();
+                    }
+
+                    return new KeyValuePair<int, byte[]?>(entry.Key, bytes);
                 })];
 
             KeyValuePair<int, byte[]?>[] keyValuePairs = await Task.WhenAll(tasks).ConfigureAwait(false);
+
+            cancellationToken.ThrowIfCancellationRequested();
 
             Dictionary<int, byte[]> finalDictionary = [];
             foreach (KeyValuePair<int, byte[]?> keyValuePair in keyValuePairs)
