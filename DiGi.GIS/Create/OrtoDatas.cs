@@ -117,21 +117,7 @@ namespace DiGi.GIS
                 return null;
             }
 
-            BoundingBox2D? boundingBox2D = building2D.PolygonalFace2D?.GetBoundingBox();
-            if (boundingBox2D is null)
-            {
-                return null;
-            }
-
-            boundingBox2D.Offset(offset);
-
-            if (squared && boundingBox2D.Width != boundingBox2D.Height)
-            {
-                double max_Temp = Math.Max(boundingBox2D.Width, boundingBox2D.Height);
-
-                boundingBox2D = Geometry.Planar.Create.BoundingBox2D(boundingBox2D.GetCentroid(), max_Temp, max_Temp);
-            }
-
+            BoundingBox2D? boundingBox2D = building2D.OrtoDatasBoundingBox2D(offset, squared);
             if (boundingBox2D is null)
             {
                 return null;

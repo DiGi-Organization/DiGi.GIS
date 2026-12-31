@@ -4521,6 +4521,39 @@ The path to the directory containing the orthodata files\.
 [OrtoDatas](DiGi.GIS.Classes.md#DiGi.GIS.Classes.OrtoDatas 'DiGi\.GIS\.Classes\.OrtoDatas')  
 The OrtoDatas object if found; otherwise, null\.
 
+<a name='DiGi.GIS.Query.OrtoDatasBoundingBox2D(thisDiGi.GIS.Classes.Building2D,double,bool)'></a>
+
+## Query\.OrtoDatasBoundingBox2D\(this Building2D, double, bool\) Method
+
+Gets the area the orthophotos of a building show: its extents, widened, and made square when asked\.
+
+```csharp
+public static DiGi.Geometry.Planar.Classes.BoundingBox2D? OrtoDatasBoundingBox2D(this DiGi.GIS.Classes.Building2D? building2D, double offset=5.0, bool squared=false);
+```
+#### Parameters
+
+<a name='DiGi.GIS.Query.OrtoDatasBoundingBox2D(thisDiGi.GIS.Classes.Building2D,double,bool).building2D'></a>
+
+`building2D` [Building2D](DiGi.GIS.Classes.md#DiGi.GIS.Classes.Building2D 'DiGi\.GIS\.Classes\.Building2D')
+
+The building\.
+
+<a name='DiGi.GIS.Query.OrtoDatasBoundingBox2D(thisDiGi.GIS.Classes.Building2D,double,bool).offset'></a>
+
+`offset` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The offset distance to expand the bounding box around the building\.
+
+<a name='DiGi.GIS.Query.OrtoDatasBoundingBox2D(thisDiGi.GIS.Classes.Building2D,double,bool).squared'></a>
+
+`squared` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the area should be forced into a square shape\.
+
+#### Returns
+[DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D](https://learn.microsoft.com/en-us/dotnet/api/digi.geometry.planar.classes.boundingbox2d 'DiGi\.Geometry\.Planar\.Classes\.BoundingBox2D')  
+The area, or null when the building has no geometry\.
+
 <a name='DiGi.GIS.Query.OrtoDatasDictionary(string,System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.Building2D_)'></a>
 
 ## Query\.OrtoDatasDictionary\(string, IEnumerable\<Building2D\>\) Method
