@@ -3369,7 +3369,9 @@ A task that represents the asynchronous operation\. The task result contains a d
 
 Asynchronously downloads data from a dictionary of URLs using a provided HttpClient and a limit of concurrent requests that other reads may share\.
 
-Every image is fetched with [OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)'). A year that stays blank has no imagery and is left out of the result; a year that cannot be fetched fails the whole read, and the requests of the other years are stopped.
+Every image is fetched with [OrtoImageBytesAsync\(this HttpClient, string, CancellationToken\)](DiGi.GIS.md#DiGi.GIS.Query.OrtoImageBytesAsync(thisSystem.Net.Http.HttpClient,string,System.Threading.CancellationToken) 'DiGi\.GIS\.Query\.OrtoImageBytesAsync\(this System\.Net\.Http\.HttpClient, string, System\.Threading\.CancellationToken\)'). A year that cannot be fetched fails the whole read, and the requests of the other years are stopped.
+
+A year that stays blank is left out of the result when it is before the first imagery or not over yet. Any other blank year fails the whole read: the service repeats the nearest earlier imagery for a year with no flight, so a blank tile there is a fault of the service.
 
 ```csharp
 public static System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int,byte[]>?> BytesDictionary(this System.Net.Http.HttpClient httpClient, System.Collections.Generic.Dictionary<int,string>? ortoDataUrlDictionary, System.Threading.SemaphoreSlim? semaphoreSlim, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -3402,7 +3404,7 @@ The token to monitor for cancellation requests\. A cancel stops the running requ
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Collections\.Generic\.Dictionary&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[,](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2 'System\.Collections\.Generic\.Dictionary\`2')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid or any year could not be fetched\.
+A task that represents the asynchronous operation\. The task result contains a dictionary mapping years to the downloaded images, or null if inputs are invalid, any year could not be fetched, or a year is blank that must have imagery\.
 
 <a name='DiGi.GIS.Query.CalculatedYearBuilt(thisSystem.Collections.Generic.IEnumerable_DiGi.GIS.Classes.YearBuiltData_)'></a>
 
